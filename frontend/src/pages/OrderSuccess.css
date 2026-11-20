@@ -1,0 +1,42 @@
+/* ================================================
+   ORDER SUCCESS
+================================================ */
+
+.order-success {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.order-success-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-success h1 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.order-success p {
+  color: var(--color-muted);
+  font-size: 15.5px;
+  margin-bottom: 32px;
+}
+
+.order-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}

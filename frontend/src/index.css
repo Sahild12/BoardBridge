@@ -1,0 +1,411 @@
+/* ================================================
+   BOARDBRIDGE — DESIGN SYSTEM
+   A premium electronics marketplace: clean surfaces,
+   one confident accent (circuit-orange), generous
+   whitespace. Poppins for display, Inter for body.
+================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Color */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-ink: #14151a;
+  --color-ink-soft: #3f4148;
+  --color-muted: #6b7280;
+  --color-border: #ececee;
+  --color-border-strong: #e0e0e3;
+
+  --color-accent: #ff5a1f;
+  --color-accent-dark: #e2490f;
+  --color-accent-soft: #fff1ea;
+  --color-ink-inverse: #ffffff;
+
+  --color-success: #16a34a;
+  --color-success-soft: #eafaf0;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdecec;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 10px rgba(20, 21, 26, 0.05);
+  --shadow-md: 0 10px 30px rgba(20, 21, 26, 0.08);
+  --shadow-lg: 0 24px 50px rgba(20, 21, 26, 0.12);
+
+  /* Type */
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-body: "Inter", "Poppins", sans-serif;
+
+  /* Layout */
+  --container-width: 1240px;
+  --nav-height: 76px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'><path d='M1 1.5L7 7.5L13 1.5' stroke='%236B7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+  background-size: 12px !important;
+  padding-right: 42px !important;
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: var(--color-border-strong);
+}
+
+select:focus {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'><path d='M1 1.5L7 7.5L13 1.5' stroke='%23FF5A1F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important;
+}
+
+select option {
+  color: var(--color-ink);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+main {
+  min-height: calc(100vh - 150px);
+}
+
+/* ================================================
+   SHARED UI PRIMITIVES
+   (used across pages so the whole app reads as one
+   system rather than per-page one-offs)
+================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14.5px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 90, 31, 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-dark);
+  box-shadow: 0 10px 24px rgba(255, 90, 31, 0.36);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: #26272e;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+
+.badge-new {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.badge-sale {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.badge-sold {
+  background: #f1f1f3;
+  color: var(--color-muted);
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.section-link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  color: var(--color-accent);
+}
+
+.state-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+}
+
+/* ================================================
+   SHARED AUTH SPLIT-PANEL LAYOUT
+   (Login + Register both mount into this shell)
+================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth-brand-panel {
+  position: relative;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.auth-brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 90, 31, 0.25) 1.5px, transparent 0);
+  background-size: 26px 26px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.auth-logo .bb-logo-text {
+  color: #fff;
+}
+
+.auth-brand-copy {
+  position: relative;
+  max-width: 420px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.auth-brand-copy h2 {
+  font-size: 34px;
+  color: #fff;
+  margin: 14px 0 14px;
+}
+
+.auth-brand-copy p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15.5px;
+}
+
+.auth-brand-chip {
+  position: relative;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  backdrop-filter: blur(6px);
+}
+
+.auth-brand-chip-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 90, 31, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.auth-brand-chip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.auth-brand-chip span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--color-bg);
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand-panel {
+    display: none;
+  }
+}

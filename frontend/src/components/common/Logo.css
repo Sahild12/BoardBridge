@@ -1,0 +1,21 @@
+.bb-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bb-logo-mark {
+  flex-shrink: 0;
+}
+
+.bb-logo-text {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+.bb-logo-accent {
+  color: var(--color-accent);
+}
